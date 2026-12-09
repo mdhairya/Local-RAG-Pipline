@@ -3,12 +3,19 @@ from pathlib import Path
 from langchain_community.document_loaders import PyPDFDirectoryLoader
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from src.exceptions import DocumentIngestionError
+from exceptions import DocumentIngestionError
 
 logger = logging.getLogger(__name__)
 
 def load_and_chunk_documents(data_dir: Path, chunk_size: int, chunk_overlap: int) -> list[Document]:
     """Loads PDFs from a directory and splits them into logical textual chunks."""
+    if chunk_size <= 0:
+        raise DocumentIngestionError("chunk_size must be greater than zero")
+    if chunk_overlap < 0 or chunk_overlap >= chunk_size:
+        raise DocumentIngestionError(
+            "chunk_overlap must be non-negative and smaller than chunk_size"
+        )
+
     try:
         logger.info(f"Loading PDFs from {data_dir}")
         loader = PyPDFDirectoryLoader(str(data_dir))

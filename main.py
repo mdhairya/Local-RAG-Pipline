@@ -1,9 +1,9 @@
 import logging
 import argparse
-from src.config import settings
-from src.ingestion import load_and_chunk_documents
-from src.vector_store import VectorStoreManager
-from src.rag_chain import build_rag_chain
+from config import settings
+from ingestion import load_and_chunk_documents
+from vector_store import VectorStoreManager
+from rag_chain import build_rag_chain
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - [%(name)s] - %(message)s")
 logger = logging.getLogger(__name__)

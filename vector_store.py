@@ -3,7 +3,7 @@ from pathlib import Path
 from langchain_core.documents import Document
 from langchain_community.vectorstores import FAISS
 from langchain_huggingface import HuggingFaceEmbeddings
-from src.exceptions import VectorStoreError
+from exceptions import VectorStoreError
 
 logger = logging.getLogger(__name__)
 

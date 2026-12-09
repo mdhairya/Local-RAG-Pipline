@@ -3,7 +3,7 @@ from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     """Centralized configuration for the RAG Pipeline."""
-    base_dir: Path = Path(__file__).resolve().parent.parent
+    base_dir: Path = Path(__file__).resolve().parent
     data_dir: Path = base_dir / "data" / "docs"
     db_path: Path = base_dir / "data" / "faiss_index"
     

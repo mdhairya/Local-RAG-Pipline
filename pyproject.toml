@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-rag-pipeline"
+version = "0.1.0"
+description = "A local PDF retrieval-augmented generation pipeline using FAISS and Hugging Face models."
+readme = "README.MD"
+requires-python = ">=3.10"
+dependencies = [
+    "accelerate>=0.26",
+    "faiss-cpu>=1.8.0",
+    "langchain-classic>=1.0,<2",
+    "langchain-community>=0.2.0",
+    "langchain-core>=1.0,<2",
+    "langchain-huggingface>=0.0.3",
+    "langchain-text-splitters>=1.0,<2",
+    "pydantic-settings>=2.2.0",
+    "pypdf>=4.2.0",
+    "sentence-transformers>=3.0.0",
+    "torch>=2.0.0",
+    "transformers>=4.41.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools]
+py-modules = ["config", "exceptions", "ingestion", "main", "rag_chain", "vector_store"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

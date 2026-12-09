@@ -43,7 +43,7 @@ Start the local chat loop:
 python main.py --chat
 ```
 
-Type `exit` or `quit` to stop the chat loop.
+Type `exit` or `quit` to stop the chat loop. Closing standard input also exits normally. Ingestion returns a nonzero status when it generates no chunks, and chat returns a nonzero status when the index is missing.
 
 ## Configuration
 
@@ -79,7 +79,13 @@ flowchart LR
 python -m pytest -q
 ```
 
-The tests cover invalid chunk configurations without downloading documents or model weights. GitHub Actions runs the suite on pushes to `main` and pull requests.
+The tests cover invalid chunk configurations and CLI behavior without downloading documents or model weights. To run the CLI tests without installing the ML dependencies:
+
+```bash
+python -m unittest discover -s tests -p "test_cli.py"
+```
+
+GitHub Actions runs the full suite on pushes to `main` and pull requests.
 
 ## Limitations
 

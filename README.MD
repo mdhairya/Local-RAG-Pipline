@@ -18,14 +18,16 @@ git clone https://github.com/mdhairya/Local-RAG-Pipline.git
 cd Local-RAG-Pipline
 python -m venv .venv
 
-# Windows
-.venv\\Scripts\\activate
-
 # macOS/Linux
 source .venv/bin/activate
 
 python -m pip install -e ".[dev]"
 ```
+
+On Windows PowerShell, use `.\.venv\Scripts\python.exe -m pip install -e ".[dev]"`
+after creating the virtual environment. Use that interpreter for the commands below.
+Both installation entry points (`pyproject.toml` and `requirements.txt`) use the
+same dependency declarations.
 
 Place one or more PDF files in `data/docs/`. The default configuration stores the FAISS index in `data/faiss_index/` inside this repository.
 

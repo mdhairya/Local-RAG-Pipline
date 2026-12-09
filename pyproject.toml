@@ -9,10 +9,13 @@ description = "A local PDF retrieval-augmented generation pipeline using FAISS a
 readme = "README.MD"
 requires-python = ">=3.10"
 dependencies = [
+    "accelerate>=0.26",
     "faiss-cpu>=1.8.0",
+    "langchain-classic>=1.0,<2",
     "langchain-community>=0.2.0",
-    "langchain-core>=0.2.0",
+    "langchain-core>=1.0,<2",
     "langchain-huggingface>=0.0.3",
+    "langchain-text-splitters>=1.0,<2",
     "pydantic-settings>=2.2.0",
     "pypdf>=4.2.0",
     "sentence-transformers>=3.0.0",
